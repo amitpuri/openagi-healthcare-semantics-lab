@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install uv
-      - run: ./scripts/lock.sh
+      - run: bash scripts/lock.sh
       - run: git diff --exit-code requirements/ci.txt
   core-only:
     # No vendor SDKs installed: proves the semantics layer does not depend on any provider.

@@ -386,6 +386,6 @@ tests/          test_meaning_plane.py, test_facts_plane.py, test_policy_plane.py
 
 ## CI & License
 
-- **Reproducible CI:** CI installs against [`requirements/ci.txt`](requirements/ci.txt), a universal `uv` lock of the `all` + `dev` extras (regenerate with `./scripts/lock.sh`; a CI job fails if it is stale, and Dependabot proposes bumps). `pyproject.toml` keeps lower bounds only, so library users are not constrained.
+- **Reproducible CI:** CI installs against [`requirements/ci.txt`](requirements/ci.txt), a universal `uv` lock of the `all` + `dev` extras (regenerate with `./scripts/lock.sh`; a CI job fails if it is stale). `pyproject.toml` keeps lower bounds only, so library users are not constrained.
 - **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `ruff check`, a core-only job (no vendor SDKs) and a full job (`.[dev,all]`) running `pytest -q` and `python scripts/evaluate.py` across Python `3.10` and `3.12` (offline only; no API keys required).
 - **License:** MIT

@@ -1,9 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: "/requirements"        # the CI lock; bumps arrive as PRs that must pass the full suite
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+  # Note: requirements/ci.txt is a universal uv lock compiled from pyproject.toml via ./scripts/lock.sh.
+  # Dependabot's pip updater on /requirements edits individual pins without pyproject.toml constraints
+  # (e.g. strands-agents google-genai<3, google-adk opentelemetry-api<=1.45.2) and breaks lock-fresh.
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
