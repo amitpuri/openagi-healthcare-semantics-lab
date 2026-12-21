@@ -213,7 +213,7 @@ opentelemetry-instrumentation==0.66b2 ; python_full_version >= '3.11'
     # via opentelemetry-instrumentation-threading
 opentelemetry-instrumentation-threading==0.63b1 ; python_full_version < '3.11'
     # via strands-agents
-opentelemetry-instrumentation-threading==0.66b2 ; python_full_version >= '3.11'
+opentelemetry-instrumentation-threading==0.67b2 ; python_full_version >= '3.11'
     # via strands-agents
 opentelemetry-sdk==1.42.1 ; python_full_version < '3.11'
     # via
