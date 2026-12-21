@@ -1,0 +1,218 @@
+{
+  "note": "Synthetic content for software testing only. Not medical advice.",
+  "chunks": [
+    {
+      "id": "C-001",
+      "title": "HbA1c targets in type 2 diabetes",
+      "source": "Synthetic summary of diabetes standards of care",
+      "effective_date": "2026-01-15",
+      "label": "public",
+      "concepts": [
+        "hc:Type2Diabetes",
+        "hc:HbA1c"
+      ],
+      "text": "For many nonpregnant adults with type 2 diabetes, a hemoglobin A1c (HbA1c) goal below 7% is a common target. Less stringent goals, for example below 8%, may suit older adults, people with limited life expectancy, or those at high risk of hypoglycemia. Targets should be individualized."
+    },
+    {
+      "id": "C-002",
+      "title": "HbA1c testing frequency",
+      "source": "Hospital Laboratory Policy LAB-114 (synthetic)",
+      "effective_date": "2026-03-01",
+      "label": "internal",
+      "concepts": [
+        "hc:HbA1c",
+        "hc:Diabetes"
+      ],
+      "text": "Test HbA1c at least twice a year in patients who are meeting treatment goals, and quarterly when therapy has changed or goals are not met. Results are reported as percent (%)."
+    },
+    {
+      "id": "C-003",
+      "title": "Metformin as first-line therapy",
+      "source": "Synthetic summary of diabetes standards of care",
+      "effective_date": "2026-01-15",
+      "label": "public",
+      "concepts": [
+        "hc:Metformin",
+        "hc:Type2Diabetes"
+      ],
+      "text": "Metformin is generally the first-line pharmacologic agent for type 2 diabetes unless contraindicated. Check renal function before starting. Common adverse effects are gastrointestinal upset; long-term use can lower vitamin B12 levels."
+    },
+    {
+      "id": "C-004",
+      "title": "Metformin and kidney function",
+      "source": "Synthetic summary of renal dosing guidance",
+      "effective_date": "2026-02-10",
+      "label": "public",
+      "concepts": [
+        "hc:Metformin",
+        "hc:EGFR",
+        "hc:ChronicKidneyDisease"
+      ],
+      "text": "Metformin is contraindicated when eGFR is below 30 mL/min/1.73 m2, and starting it is not recommended at an eGFR of 30 to 45. Reassess renal function at least annually."
+    },
+    {
+      "id": "C-005",
+      "title": "Insulin in type 1 diabetes",
+      "source": "Synthetic summary of diabetes standards of care",
+      "effective_date": "2026-01-15",
+      "label": "public",
+      "concepts": [
+        "hc:Insulin",
+        "hc:Type1Diabetes"
+      ],
+      "text": "Insulin is required for all people with type 1 diabetes, usually as a basal-bolus regimen. Counsel on hypoglycemia recognition and on glucose monitoring."
+    },
+    {
+      "id": "C-006",
+      "title": "Blood pressure target in hypertension",
+      "source": "Synthetic summary of hypertension guidance",
+      "effective_date": "2026-02-01",
+      "label": "public",
+      "concepts": [
+        "hc:Hypertension",
+        "hc:BloodPressure"
+      ],
+      "text": "A blood pressure target below 130/80 mmHg is commonly recommended for adults with hypertension who also have diabetes or high cardiovascular risk. Confirm elevated readings with repeated and out-of-office measurements."
+    },
+    {
+      "id": "C-007",
+      "title": "ACE inhibitors: lisinopril monitoring",
+      "source": "Synthetic summary of hypertension guidance",
+      "effective_date": "2026-02-01",
+      "label": "public",
+      "concepts": [
+        "hc:Lisinopril",
+        "hc:ACEInhibitor",
+        "hc:Hypertension",
+        "hc:HeartFailure"
+      ],
+      "text": "ACE inhibitors such as lisinopril are first-line options for hypertension in people with diabetes and kidney disease and are used in heart failure. Check serum creatinine and potassium one to two weeks after starting or changing the dose. Dry cough is common; angioedema is rare but serious. Contraindicated in pregnancy."
+    },
+    {
+      "id": "C-008",
+      "title": "Asthma rescue therapy",
+      "source": "Synthetic summary of asthma guidance",
+      "effective_date": "2026-01-20",
+      "label": "public",
+      "concepts": [
+        "hc:Albuterol",
+        "hc:Asthma"
+      ],
+      "text": "Short-acting beta-agonists such as albuterol are rescue therapy for acute asthma symptoms. Needing a rescue inhaler more than twice a week suggests poor control and a need to review controller therapy."
+    },
+    {
+      "id": "C-009",
+      "title": "Asthma action plan",
+      "source": "Hospital Pulmonary Clinic Protocol (synthetic)",
+      "effective_date": "2026-04-05",
+      "label": "internal",
+      "concepts": [
+        "hc:Asthma"
+      ],
+      "text": "Every patient with asthma should have a written action plan listing triggers, daily controller medication, and when to escalate care."
+    },
+    {
+      "id": "C-010",
+      "title": "SSRIs in major depressive disorder",
+      "source": "Synthetic summary of mental health guidance",
+      "effective_date": "2026-01-30",
+      "label": "sensitive-mental-health",
+      "concepts": [
+        "hc:Sertraline",
+        "hc:Depression"
+      ],
+      "text": "Sertraline, an SSRI, is a common first-line treatment for major depressive disorder. Reassess response at four to six weeks and screen for suicidality early in treatment, particularly in younger patients."
+    },
+    {
+      "id": "C-011",
+      "title": "Antiretroviral therapy",
+      "source": "Synthetic summary of HIV guidance",
+      "effective_date": "2026-01-30",
+      "label": "sensitive-hiv",
+      "concepts": [
+        "hc:HIVInfection"
+      ],
+      "text": "Antiretroviral therapy is recommended for all people with HIV regardless of CD4 count. Monitor viral load to confirm suppression."
+    },
+    {
+      "id": "C-012",
+      "title": "Disease-modifying therapy in multiple sclerosis",
+      "source": "Synthetic summary of neurology guidance",
+      "effective_date": "2026-03-12",
+      "label": "public",
+      "concepts": [
+        "hc:MultipleSclerosis"
+      ],
+      "text": "Disease-modifying therapies reduce relapse rates in relapsing multiple sclerosis. Choice depends on disease activity, risk tolerance, and patient preference; refer to neurology for treatment selection."
+    },
+    {
+      "id": "C-013",
+      "title": "Evaluation of mitral stenosis",
+      "source": "Synthetic summary of cardiology guidance",
+      "effective_date": "2026-03-12",
+      "label": "public",
+      "concepts": [
+        "hc:MitralStenosis"
+      ],
+      "text": "Mitral stenosis is most often due to rheumatic heart disease. Transthoracic echocardiography confirms severity; symptomatic severe disease may need balloon valvotomy or valve replacement."
+    },
+    {
+      "id": "C-014",
+      "title": "Morphine sulfate safe use",
+      "source": "Hospital Medication Safety Policy MED-021 (synthetic)",
+      "effective_date": "2026-05-01",
+      "label": "internal",
+      "concepts": [
+        "hc:MorphineSulfate"
+      ],
+      "text": "Morphine sulfate is a high-alert medication. Write the full drug name rather than the abbreviation MS to avoid confusion with magnesium sulfate. Start at the lowest effective dose and monitor respiratory rate and sedation."
+    },
+    {
+      "id": "C-015",
+      "title": "Kidney screening in diabetes",
+      "source": "Synthetic summary of diabetes standards of care",
+      "effective_date": "2026-01-15",
+      "label": "public",
+      "concepts": [
+        "hc:Diabetes",
+        "hc:ChronicKidneyDisease",
+        "hc:EGFR"
+      ],
+      "text": "In people with diabetes, screen at least annually for chronic kidney disease using eGFR and the urine albumin-to-creatinine ratio."
+    },
+    {
+      "id": "C-016",
+      "title": "Blood pressure control and heart failure",
+      "source": "Synthetic summary of cardiology guidance",
+      "effective_date": "2026-03-12",
+      "label": "public",
+      "concepts": [
+        "hc:HeartFailure",
+        "hc:Hypertension"
+      ],
+      "text": "Blood pressure control lowers the risk of developing heart failure. ACE inhibitors are part of guideline-directed therapy for heart failure with reduced ejection fraction."
+    },
+    {
+      "id": "C-017",
+      "title": "Prothrombin time monitoring",
+      "source": "Hospital Laboratory Policy LAB-130 (synthetic)",
+      "effective_date": "2026-02-20",
+      "label": "internal",
+      "concepts": [
+        "hc:ProthrombinTime"
+      ],
+      "text": "Prothrombin time (PT), reported with INR, is used to monitor warfarin therapy. Check at least every four weeks once stable."
+    },
+    {
+      "id": "C-018",
+      "title": "Physical therapy referral",
+      "source": "Hospital Rehabilitation Protocol (synthetic)",
+      "effective_date": "2026-02-25",
+      "label": "internal",
+      "concepts": [
+        "hc:PhysicalTherapy"
+      ],
+      "text": "Refer to physical therapy (PT) for mobility or strength deficits after injury, surgery, or prolonged illness. Reassess goals every four to six weeks."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix hc:  <https://openagistack.com/ontology/healthcare#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hc:PatientShape a sh:NodeShape ;
+    sh:targetClass hc:Patient ;
+    sh:property [ sh:path hc:patientId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:pattern "^P[0-9]{4}$" ;
+                  sh:message "patientId must look like P0001" ] ;
+    sh:property [ sh:path hc:birthYear ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1900 ;
+                  sh:message "birthYear must be an integer of 1900 or later" ] ;
+    sh:property [ sh:path hc:sex ; sh:maxCount 1 ; sh:in ( "female" "male" "other" "unknown" ) ] ;
+    sh:property [ sh:path hc:hasCondition ; sh:class hc:Condition ;
+                  sh:message "hasCondition must point to a governed Condition concept" ] ;
+    sh:property [ sh:path hc:prescribed ; sh:class hc:Medication ;
+                  sh:message "prescribed must point to a governed Medication concept" ] ;
+    sh:property [ sh:path hc:hasObservation ; sh:class hc:Observation ] ;
+    sh:property [ sh:path hc:careTeamMember ; sh:minCount 1 ;
+                  sh:message "at least one care team member is required" ] ;
+    # The upper bound moves with the calendar: compare against the validation date, never a hard-coded year.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "birthYear must not be in the future" ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://openagistack.com/ontology/healthcare#birthYear> ?value .
+                FILTER (?value > YEAR(NOW()))
+            }""" ;
+    ] .
+
+hc:ObservationShape a sh:NodeShape ;
+    sh:targetClass hc:Observation ;
+    sh:property [ sh:path hc:labTest ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hc:LabTest ] ;
+    sh:property [ sh:path hc:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path hc:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path hc:observedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+# Clinical plausibility gates (SHACL-SPARQL)
+hc:HbA1cRangeShape a sh:NodeShape ;
+    sh:targetClass hc:Observation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "HbA1c must be between 3.0 and 20.0 percent" ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://openagistack.com/ontology/healthcare#labTest> <https://openagistack.com/ontology/healthcare#HbA1c> ;
+                      <https://openagistack.com/ontology/healthcare#value> ?value .
+                FILTER (?value < 3.0 || ?value > 20.0)
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "HbA1c unit must be %" ;
+        sh:select """
+            SELECT $this ?unit WHERE {
+                $this <https://openagistack.com/ontology/healthcare#labTest> <https://openagistack.com/ontology/healthcare#HbA1c> ;
+                      <https://openagistack.com/ontology/healthcare#unit> ?unit .
+                FILTER (str(?unit) != "%")
+            }""" ;
+    ] .
+
+# Generic plausibility gates, driven by metadata on the LabTest concept (hc:plausibleMin / plausibleMax / expectedUnit).
+# A LabTest without that metadata is not range-checked (HbA1c keeps its dedicated gate above).
+hc:LabPlausibilityShape a sh:NodeShape ;
+    sh:targetClass hc:Observation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "lab value is outside the plausible range for its test" ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://openagistack.com/ontology/healthcare#labTest> ?test ;
+                      <https://openagistack.com/ontology/healthcare#value> ?value .
+                ?test <https://openagistack.com/ontology/healthcare#plausibleMin> ?min ;
+                      <https://openagistack.com/ontology/healthcare#plausibleMax> ?max .
+                FILTER (?value < ?min || ?value > ?max)
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "lab unit does not match the expected unit for its test" ;
+        sh:select """
+            SELECT $this ?unit WHERE {
+                $this <https://openagistack.com/ontology/healthcare#labTest> ?test ;
+                      <https://openagistack.com/ontology/healthcare#unit> ?unit .
+                ?test <https://openagistack.com/ontology/healthcare#expectedUnit> ?expected .
+                FILTER (str(?unit) != str(?expected))
+            }""" ;
+    ] .

@@ -1,0 +1,208 @@
+@prefix hc:   <https://openagistack.com/ontology/healthcare#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://openagistack.com/ontology/healthcare>
+    a owl:Ontology ;
+    owl:versionInfo "1.2.0" ;
+    dct:title "Healthcare Core (synthetic lab edition)" .
+
+# ---------- facets and data-model classes ----------
+hc:Condition   a owl:Class .
+hc:Medication  a owl:Class .
+hc:LabTest     a owl:Class .
+hc:Procedure   a owl:Class .
+hc:Patient     a owl:Class .
+hc:Observation a owl:Class .
+
+# ---------- relations ----------
+hc:treats      a owl:ObjectProperty ; rdfs:domain hc:Medication ; rdfs:range hc:Condition .
+hc:monitoredBy a owl:ObjectProperty ; rdfs:domain hc:Condition  ; rdfs:range hc:LabTest .
+hc:hasCondition a owl:ObjectProperty .
+hc:prescribed   a owl:ObjectProperty .
+hc:hasObservation a owl:ObjectProperty .
+hc:labTest a owl:ObjectProperty .
+
+# ================= CONDITIONS =================
+hc:Diabetes a skos:Concept, hc:Condition ;
+    skos:prefLabel "Diabetes mellitus"@en ;
+    skos:altLabel "diabetes"@en, "DM"@en, "diabetic"@en ;
+    skos:definition "A chronic metabolic disorder characterised by elevated blood glucose."@en ;
+    hc:monitoredBy hc:HbA1c ;
+    skos:related hc:ChronicKidneyDisease ;
+    hc:securityLabel "public" .
+
+hc:Type2Diabetes a skos:Concept, hc:Condition ;
+    skos:prefLabel "Type 2 diabetes mellitus"@en ;
+    skos:altLabel "type 2 diabetes"@en, "T2DM"@en, "T2D"@en, "adult-onset diabetes"@en, "non-insulin-dependent diabetes"@en ;
+    skos:definition "Diabetes marked by insulin resistance and relative insulin deficiency; the most common form."@en ;
+    skos:broader hc:Diabetes ;
+    hc:icd10 "E11" ;
+    hc:monitoredBy hc:HbA1c ;
+    hc:securityLabel "public" .
+
+hc:Type1Diabetes a skos:Concept, hc:Condition ;
+    skos:prefLabel "Type 1 diabetes mellitus"@en ;
+    skos:altLabel "type 1 diabetes"@en, "T1DM"@en, "T1D"@en, "juvenile diabetes"@en, "insulin-dependent diabetes"@en ;
+    skos:definition "Autoimmune destruction of pancreatic beta cells leading to absolute insulin deficiency."@en ;
+    skos:broader hc:Diabetes ;
+    hc:icd10 "E10" ;
+    hc:monitoredBy hc:HbA1c ;
+    hc:securityLabel "public" .
+
+hc:Hypertension a skos:Concept, hc:Condition ;
+    skos:prefLabel "Hypertension"@en ;
+    skos:altLabel "high blood pressure"@en, "HTN"@en, "elevated blood pressure"@en ;
+    skos:definition "Persistently elevated arterial blood pressure."@en ;
+    hc:icd10 "I10" ;
+    hc:monitoredBy hc:BloodPressure ;
+    skos:related hc:HeartFailure, hc:ChronicKidneyDisease ;
+    hc:securityLabel "public" .
+
+hc:HeartFailure a skos:Concept, hc:Condition ;
+    skos:prefLabel "Heart failure"@en ;
+    skos:altLabel "CHF"@en, "congestive heart failure"@en ;
+    skos:definition "A syndrome in which the heart cannot pump enough blood to meet the body's needs."@en ;
+    hc:icd10 "I50" ;
+    hc:securityLabel "public" .
+
+hc:ChronicKidneyDisease a skos:Concept, hc:Condition ;
+    skos:prefLabel "Chronic kidney disease"@en ;
+    skos:altLabel "CKD"@en, "chronic renal failure"@en ;
+    skos:definition "Progressive loss of kidney function over months to years."@en ;
+    hc:icd10 "N18" ;
+    hc:monitoredBy hc:EGFR ;
+    hc:securityLabel "public" .
+
+hc:Asthma a skos:Concept, hc:Condition ;
+    skos:prefLabel "Asthma"@en ;
+    skos:altLabel "reactive airway disease"@en, "bronchial asthma"@en ;
+    skos:definition "A chronic inflammatory airway disease causing reversible airflow obstruction."@en ;
+    hc:icd10 "J45" ;
+    hc:securityLabel "public" .
+
+hc:Depression a skos:Concept, hc:Condition ;
+    skos:prefLabel "Major depressive disorder"@en ;
+    skos:altLabel "depression"@en, "MDD"@en, "clinical depression"@en ;
+    skos:definition "A mood disorder with persistent low mood and loss of interest."@en ;
+    hc:icd10 "F32" ;
+    hc:securityLabel "sensitive-mental-health" .
+
+hc:HIVInfection a skos:Concept, hc:Condition ;
+    skos:prefLabel "HIV infection"@en ;
+    skos:altLabel "HIV"@en, "human immunodeficiency virus"@en ;
+    skos:definition "Infection with the human immunodeficiency virus."@en ;
+    hc:icd10 "B20" ;
+    hc:securityLabel "sensitive-hiv" .
+
+# "MS" is deliberately ambiguous across three facets (see ISMP error-prone abbreviations)
+hc:MultipleSclerosis a skos:Concept, hc:Condition ;
+    skos:prefLabel "Multiple sclerosis"@en ;
+    skos:altLabel "MS"@en, "disseminated sclerosis"@en ;
+    skos:definition "A chronic immune-mediated demyelinating disease of the central nervous system."@en ;
+    hc:icd10 "G35" ;
+    hc:securityLabel "public" .
+
+hc:MitralStenosis a skos:Concept, hc:Condition ;
+    skos:prefLabel "Mitral stenosis"@en ;
+    skos:altLabel "MS"@en, "mitral valve stenosis"@en ;
+    skos:definition "Narrowing of the mitral valve orifice impeding blood flow from left atrium to left ventricle."@en ;
+    hc:icd10 "I05" ;
+    hc:securityLabel "public" .
+
+# ================= MEDICATIONS =================
+hc:Metformin a skos:Concept, hc:Medication ;
+    skos:prefLabel "Metformin"@en ;
+    skos:altLabel "Glucophage"@en ;
+    skos:definition "A biguanide that lowers hepatic glucose production; first-line for type 2 diabetes."@en ;
+    hc:rxnorm "6809" ;
+    hc:treats hc:Type2Diabetes ;
+    hc:securityLabel "public" .
+
+hc:Insulin a skos:Concept, hc:Medication ;
+    skos:prefLabel "Insulin"@en ;
+    skos:altLabel "insulin therapy"@en ;
+    skos:definition "A hormone replacement therapy that lowers blood glucose."@en ;
+    hc:rxnorm "5856" ;
+    hc:treats hc:Type1Diabetes, hc:Type2Diabetes ;
+    hc:securityLabel "public" .
+
+hc:ACEInhibitor a skos:Concept, hc:Medication ;
+    skos:prefLabel "ACE inhibitor"@en ;
+    skos:altLabel "angiotensin-converting enzyme inhibitor"@en ;
+    skos:definition "A drug class that blocks conversion of angiotensin I to angiotensin II."@en ;
+    skos:related hc:Hypertension ;
+    hc:securityLabel "public" .
+
+hc:Lisinopril a skos:Concept, hc:Medication ;
+    skos:prefLabel "Lisinopril"@en ;
+    skos:altLabel "Zestril"@en, "Prinivil"@en ;
+    skos:definition "An ACE inhibitor used for hypertension and heart failure."@en ;
+    skos:broader hc:ACEInhibitor ;
+    hc:rxnorm "29046" ;
+    hc:treats hc:Hypertension, hc:HeartFailure ;
+    hc:securityLabel "public" .
+
+hc:Albuterol a skos:Concept, hc:Medication ;
+    skos:prefLabel "Albuterol"@en ;
+    skos:altLabel "salbutamol"@en, "Ventolin"@en, "rescue inhaler"@en ;
+    skos:definition "A short-acting beta-2 agonist used for acute bronchospasm."@en ;
+    hc:rxnorm "435" ;
+    hc:treats hc:Asthma ;
+    hc:securityLabel "public" .
+
+hc:Sertraline a skos:Concept, hc:Medication ;
+    skos:prefLabel "Sertraline"@en ;
+    skos:altLabel "Zoloft"@en ;
+    skos:definition "A selective serotonin reuptake inhibitor (SSRI)."@en ;
+    hc:rxnorm "36437" ;
+    hc:treats hc:Depression ;
+    hc:securityLabel "public" .
+
+hc:MorphineSulfate a skos:Concept, hc:Medication ;
+    skos:prefLabel "Morphine sulfate"@en ;
+    skos:altLabel "MS"@en ;
+    skos:definition "An opioid analgesic classified as a high-alert medication."@en ;
+    hc:rxnorm "7052" ;
+    hc:securityLabel "public" .
+
+# ================= LAB TESTS =================
+hc:HbA1c a skos:Concept, hc:LabTest ;
+    skos:prefLabel "Hemoglobin A1c"@en ;
+    skos:altLabel "HbA1c"@en, "A1c"@en, "glycated hemoglobin"@en, "glycosylated hemoglobin"@en ;
+    skos:definition "Percentage of glycated hemoglobin, reflecting average glycaemia over about three months."@en ;
+    hc:loinc "4548-4" ;
+    hc:securityLabel "public" .
+
+hc:BloodPressure a skos:Concept, hc:LabTest ;
+    skos:prefLabel "Blood pressure measurement"@en ;
+    skos:altLabel "BP"@en, "blood pressure"@en, "blood pressure reading"@en ;
+    skos:definition "Measurement of systolic and diastolic arterial pressure in mmHg."@en ;
+    hc:loinc "85354-9" ;
+    hc:securityLabel "public" .
+
+hc:EGFR a skos:Concept, hc:LabTest ;
+    skos:prefLabel "Estimated glomerular filtration rate"@en ;
+    skos:altLabel "eGFR"@en, "kidney function test"@en ;
+    skos:definition "Calculated estimate of kidney filtration capacity in mL/min/1.73 m2."@en ;
+    hc:loinc "62238-1" ;
+    hc:plausibleMin 1 ;
+    hc:plausibleMax 200 ;
+    hc:expectedUnit "mL/min/1.73m2" ;
+    hc:securityLabel "public" .
+
+hc:ProthrombinTime a skos:Concept, hc:LabTest ;
+    skos:prefLabel "Prothrombin time"@en ;
+    skos:altLabel "PT"@en, "protime"@en ;
+    skos:definition "A coagulation test used to monitor warfarin therapy, reported with INR."@en ;
+    hc:loinc "5902-2" ;
+    hc:securityLabel "public" .
+
+# ================= PROCEDURES =================
+hc:PhysicalTherapy a skos:Concept, hc:Procedure ;
+    skos:prefLabel "Physical therapy"@en ;
+    skos:altLabel "PT"@en, "physiotherapy"@en ;
+    skos:definition "Rehabilitative treatment to restore movement and function."@en ;
+    hc:securityLabel "public" .

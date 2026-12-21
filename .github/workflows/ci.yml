@@ -1,0 +1,47 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements/ci.txt ruff
+      - run: ruff check .
+  lock-fresh:
+    # Fails if pyproject.toml changed without regenerating requirements/ci.txt (./scripts/lock.sh).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install uv
+      - run: ./scripts/lock.sh
+      - run: git diff --exit-code requirements/ci.txt
+  core-only:
+    # No vendor SDKs installed: proves the semantics layer does not depend on any provider.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" -c requirements/ci.txt
+      - run: pytest -q
+      - run: python scripts/evaluate.py
+  offline-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev,all]" -c requirements/ci.txt
+      - run: pytest -q
+      - run: python scripts/evaluate.py

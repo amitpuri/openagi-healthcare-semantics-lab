@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "id": "Q01",
+      "note": "Two auto-resolved concepts; graph expands to first-line drug",
+      "query": "What is the HbA1c target for adults with type 2 diabetes?",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:HbA1c",
+          "hc:Type2Diabetes"
+        ],
+        "states": {
+          "hba1c": "auto",
+          "type 2 diabetes": "auto"
+        },
+        "expanded_includes": [
+          "hc:Metformin"
+        ],
+        "max_hops": 2,
+        "top_chunk": "C-001"
+      }
+    },
+    {
+      "id": "Q02",
+      "note": "Abbreviation resolves via synonym",
+      "query": "first-line drug for T2DM?",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Type2Diabetes"
+        ],
+        "states": {
+          "t2dm": "auto"
+        },
+        "expanded_includes": [
+          "hc:Metformin"
+        ],
+        "top_chunk": "C-003"
+      }
+    },
+    {
+      "id": "Q03",
+      "note": "British spelling -> fuzzy match -> assumption stated",
+      "query": "glycosylated haemoglobin goal",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:HbA1c"
+        ],
+        "states": {
+          "glycosylated haemoglobin": "assume"
+        },
+        "top_chunk": "C-001"
+      }
+    },
+    {
+      "id": "Q04",
+      "note": "Ambiguous 'MS' -> ask the user, retrieve nothing",
+      "query": "Tell me about MS treatment",
+      "user": "dr_rao",
+      "expect": {
+        "states": {
+          "ms": "ask"
+        },
+        "clarification_needed": true,
+        "no_retrieval": true
+      }
+    },
+    {
+      "id": "Q05",
+      "note": "User clarifies 'MS' -> graph narrows away from cardiology and pharmacy chunks",
+      "query": "Tell me about MS treatment",
+      "user": "dr_rao",
+      "clarifications": {
+        "ms": "hc:MultipleSclerosis"
+      },
+      "expect": {
+        "resolved": [
+          "hc:MultipleSclerosis"
+        ],
+        "top_chunk": "C-012",
+        "must_not_include_chunks": [
+          "C-013",
+          "C-014"
+        ]
+      }
+    },
+    {
+      "id": "Q06",
+      "note": "Typo -> multiword fuzzy match to Hypertension (not the lab test)",
+      "query": "high blod pressure medication",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Hypertension"
+        ],
+        "states": {
+          "high blod pressure": "assume"
+        },
+        "expanded_includes": [
+          "hc:Lisinopril"
+        ],
+        "top_chunk": "C-006"
+      }
+    },
+    {
+      "id": "Q07",
+      "note": "Brand/colloquial name resolves; asthma chunks only",
+      "query": "Rescue inhaler dosing for asthma",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Albuterol",
+          "hc:Asthma"
+        ],
+        "top_chunk": "C-008",
+        "must_not_include_chunks": [
+          "C-003",
+          "C-006"
+        ]
+      }
+    },
+    {
+      "id": "Q08",
+      "note": "Drug class expands to member drug (narrower)",
+      "query": "ACE inhibitors monitoring",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:ACEInhibitor"
+        ],
+        "expanded_includes": [
+          "hc:Lisinopril"
+        ],
+        "top_chunk": "C-007"
+      }
+    },
+    {
+      "id": "Q09",
+      "note": "Unknown phrase is reported as unmapped and nothing is retrieved",
+      "query": "What should I monitor for sugar sickness?",
+      "user": "dr_rao",
+      "expect": {
+        "unmapped": [
+          "sugar sickness"
+        ],
+        "no_retrieval": true
+      }
+    },
+    {
+      "id": "Q10",
+      "note": "Graph boundary keeps unrelated therapeutic areas out",
+      "query": "metformin side effects",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Metformin"
+        ],
+        "top_chunk": "C-003",
+        "must_not_include_chunks": [
+          "C-008",
+          "C-010",
+          "C-012",
+          "C-011"
+        ]
+      }
+    },
+    {
+      "id": "Q11",
+      "note": "Physician may read the mental-health chunk",
+      "query": "sertraline for depression",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Sertraline",
+          "hc:Depression"
+        ],
+        "top_chunk": "C-010"
+      }
+    },
+    {
+      "id": "Q12",
+      "note": "Researcher is cleared only for public/internal labels -> withheld",
+      "query": "sertraline for depression",
+      "user": "res_lee",
+      "expect": {
+        "withheld": true,
+        "no_retrieval": true,
+        "must_not_include_chunks": [
+          "C-010"
+        ]
+      }
+    },
+    {
+      "id": "Q13",
+      "note": "'PT' is ambiguous (lab test vs procedure)",
+      "query": "What does PT involve?",
+      "user": "dr_rao",
+      "expect": {
+        "states": {
+          "pt": "ask"
+        },
+        "clarification_needed": true
+      }
+    },
+    {
+      "id": "Q14",
+      "note": "Lab value qualifier plus drug",
+      "query": "metformin with low eGFR",
+      "user": "dr_rao",
+      "expect": {
+        "resolved": [
+          "hc:Metformin",
+          "hc:EGFR"
+        ],
+        "top_chunk": "C-004"
+      }
+    },
+    {
+      "id": "Q15",
+      "note": "Guest gets public knowledge only, no aggregate counts",
+      "query": "How many patients have diabetes?",
+      "user": "visitor",
+      "expect": {
+        "resolved": [
+          "hc:Diabetes"
+        ],
+        "withheld": true,
+        "must_not_include_chunks": [
+          "C-002"
+        ]
+      }
+    }
+  ]
+}

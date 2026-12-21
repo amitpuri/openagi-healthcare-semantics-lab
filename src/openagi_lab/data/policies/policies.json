@@ -1,0 +1,66 @@
+{
+  "labels": ["public", "internal", "sensitive-mental-health", "sensitive-hiv"],
+  "predicate_labels": {
+    "hc:name": "direct-identifier",
+    "hc:patientId": "direct-identifier",
+    "hc:birthYear": "quasi-identifier",
+    "hc:careTeamMember": "internal",
+    "hc:sex": "public",
+    "hc:hasCondition": "public",
+    "hc:prescribed": "public",
+    "hc:hasObservation": "public",
+    "hc:labTest": "public",
+    "hc:value": "public",
+    "hc:unit": "public",
+    "hc:observedOn": "public",
+    "rdf:type": "public"
+  },
+  "sparql_vocabulary": ["rdf:type", "hc:birthYear", "hc:sex", "hc:hasCondition", "hc:prescribed",
+                        "hc:hasObservation", "hc:labTest", "hc:value", "hc:unit", "hc:observedOn"],
+  "ontology_stewards": ["steward.jane", "steward.omar"],
+  "roles": {
+    "physician": {
+      "purposes": ["treatment"],
+      "actions": ["read_knowledge", "read_aggregate", "read_patient", "run_sparql", "order_lab_test"],
+      "requires_care_relationship": ["read_patient", "order_lab_test"],
+      "label_clearance": ["public", "internal", "sensitive-mental-health", "sensitive-hiv"],
+      "denied_field_labels": [],
+      "sparql_mode": "full",
+      "min_cell_size": 1
+    },
+    "nurse": {
+      "purposes": ["treatment"],
+      "actions": ["read_knowledge", "read_aggregate", "read_patient"],
+      "requires_care_relationship": ["read_patient"],
+      "label_clearance": ["public", "internal"],
+      "denied_field_labels": [],
+      "sparql_mode": "none",
+      "min_cell_size": 1
+    },
+    "researcher": {
+      "purposes": ["research"],
+      "actions": ["read_knowledge", "read_aggregate", "run_sparql"],
+      "requires_care_relationship": [],
+      "label_clearance": ["public", "internal"],
+      "denied_field_labels": ["direct-identifier"],
+      "sparql_mode": "aggregate_only",
+      "min_cell_size": 2
+    },
+    "guest": {
+      "purposes": ["public"],
+      "actions": ["read_knowledge"],
+      "requires_care_relationship": [],
+      "label_clearance": ["public"],
+      "denied_field_labels": ["direct-identifier", "quasi-identifier", "internal"],
+      "sparql_mode": "none",
+      "min_cell_size": 5
+    }
+  },
+  "users": {
+    "dr_rao":    {"role": "physician",  "purpose": "treatment"},
+    "dr_chen":   {"role": "physician",  "purpose": "treatment"},
+    "nurse_kim": {"role": "nurse",      "purpose": "treatment"},
+    "res_lee":   {"role": "researcher", "purpose": "research"},
+    "visitor":   {"role": "guest",      "purpose": "public"}
+  }
+}

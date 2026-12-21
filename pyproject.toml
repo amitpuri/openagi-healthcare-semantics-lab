@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openagi-healthcare-semantics-lab"
+version = "0.1.0"
+description = "Test lab for the Open AGI Stack Semantics four-plane architecture and the SenseGraph 6-stage pipeline, with healthcare scenarios and Anthropic, OpenAI, Google ADK, and AWS Strands agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "rdflib>=7.0",
+  "pyshacl>=0.26",
+]
+
+[project.optional-dependencies]
+# Provider SDKs are optional: the four planes, SenseGraph and the policy layer run without any of them.
+anthropic = ["claude-agent-sdk>=0.1.0"]
+openai = ["openai-agents>=0.1.0"]
+google = ["google-adk>=1.0.0"]
+aws = [
+  "strands-agents[openai,anthropic,gemini]>=1.0.0",
+  "opentelemetry-api<=1.45.2,>=1.39",
+  "opentelemetry-sdk<=1.45.2,>=1.39",
+]
+all = [
+  "openagi-healthcare-semantics-lab[anthropic,openai,google,aws]",
+]
+dev = ["pytest>=8", "ruff>=0.5", "freezegun>=1.5"]
+
+[project.scripts]
+openagi-lab = "openagi_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openagi_lab = ["data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls live agent SDKs (needs RUN_LIVE=1 and provider credentials)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E701", "E702", "E731", "B008", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"examples/*" = ["E501", "E402"]
