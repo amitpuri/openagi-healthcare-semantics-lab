@@ -229,7 +229,7 @@ opentelemetry-semantic-conventions==0.63b1 ; python_full_version < '3.11'
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-sdk
-opentelemetry-semantic-conventions==0.66b2 ; python_full_version >= '3.11'
+opentelemetry-semantic-conventions==0.67b2 ; python_full_version >= '3.11'
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-sdk
