@@ -89,7 +89,7 @@ google-genai==2.33.0 ; python_full_version < '3.11'
     # via
     #   google-adk
     #   strands-agents
-google-genai==2.34.0 ; python_full_version >= '3.11'
+google-genai==3.11.1 ; python_full_version >= '3.11'
     # via
     #   google-adk
     #   strands-agents
